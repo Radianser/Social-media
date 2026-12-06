@@ -28,14 +28,12 @@
             }
         });
     }
-
-    // console.log(props.profile);
 </script>
  
 <template>
     <a v-if="profile.id != null" :href="'/profile/' + profile.id" class="relative px-6 py-4 flex items-center text-darker dark:text-light bg-light-primary dark:bg-dark-primary dark:border dark:border-dark shadow dark:shadow-none rounded-lg cursor-pointer overflow-hidden" :class="{ 'mt-4': profile.id != profiles[0].id }">
-        <img v-if="profile.avatar != null" :class="{'ring ring-green-400 ring-offset-[3px]': library.isOnline(profile.last_action, timezone)}" class="h-14 w-14 mr-4 object-cover rounded-full ring-offset-light dark:ring-offset-dark bg-light dark:bg-dark" :src="'/storage/avatars/' + profile.avatar" alt="">
-        <img v-else :class="{'ring ring-green-400 ring-offset-[3px]': library.isOnline(profile.last_action, timezone)}" class="h-14 w-14 mr-4 object-cover rounded-full ring-offset-light dark:ring-offset-dark bg-light dark:bg-dark" src="/storage/icons/default.jpg" alt="">
+        <img v-if="profile.avatar != null" :class="{'ring ring-green-400 ring-offset-[3px]': library.isOnline(profile.last_action, timezone)}" class="h-14 w-14 mr-4 object-cover rounded-full ring-offset-light dark:ring-offset-dark bg-light dark:bg-dark" :src="'/avatars/' + profile.avatar" alt="">
+        <img v-else :class="{'ring ring-green-400 ring-offset-[3px]': library.isOnline(profile.last_action, timezone)}" class="h-14 w-14 mr-4 object-cover rounded-full ring-offset-light dark:ring-offset-dark bg-light dark:bg-dark" src="/images/default.webp" alt="">
         <div class="flex-1">
             <div class="flex justify-between items-center">
                 <div>

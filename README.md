@@ -1,13 +1,74 @@
 ## Социальная сеть
 
-Социальная сеть, написанная на Laravel, с использованием Vue и Tailwind CSS.  
+Технологии: Laravel, Vue, Tailwind CSS, MySQL
 Ссылка на сайт: https://fewphrases.ru/
+
+## Варианты запуска
+<h2>1: Docker (Рекомендуется для Mac/Linux)</h2>
+<p>Этот способ подходит для большинства пользователей. Он автоматически поднимает Nginx, PHP 8.2, MySQL, Redis и собирает фронтенд.</p>
+<p>Требования: Установленный Docker Desktop.</p>
+
+- Склонируйте репозиторий
+git clone https://github.com/Radianser/Social-media.git
+cd Social-media
+
+- Создайте файл .env из примера:
+cp .env.example .env
+
+- Запустите контейнеры:
+docker-compose up -d --build
+
+- Установите зависимости и сгенерируйте ключ (внутри контейнера):
+docker-compose exec app composer install
+docker-compose exec app php artisan key:generate
+docker-compose exec app php artisan migrate
+docker-compose exec app php artisan storage:link
+docker-compose exec app php artisan optimize:clear
+
+- Соберите фронтенд:
+docker-compose exec node npm install
+docker-compose exec node npm run build
+
+Приложение доступно по адресу: http://localhost:8080
+
+<p>Для пользователей Windows: Из-за особенностей работы Docker на Windows (чтение файлов из bind mount) проект может работать медленно. Рекомендуется использовать WSL2 или перейти к Варианту 2.</p>
+
+<h2>2: Нативная установка (Для Windows / XAMPP)</h2>
+<p>Если вы работаете на Windows и хотите максимальную скорость без Docker, используйте эту инструкцию.</p>
+<p>Требования: PHP 8.1+ (или XAMPP с PHP 8.2), Composer, Node.js (LTS), MySQL.</p>
+
+- Установите PHP, Composer и Node.js (если еще не установлены).
+
+- Склонируйте репозиторий и перейдите в папку:
+git clone https://github.com/Radianser/Social-media.git
+cd Social-media
+
+- Скопируйте .env.example в .env и настройте подключение к базе данных (обычно DB_HOST=127.0.0.1, DB_DATABASE=social_db, DB_USERNAME=root, DB_PASSWORD=).
+
+- Установите зависимости:
+composer install
+npm install
+
+- Сгенерируйте ключ и примените миграции:
+php artisan key:generate
+php artisan migrate
+php artisan storage:link
+php artisan optimize:clear
+
+- Запустите Vite и встроенный сервер Laravel:
+npm run dev
+php artisan serve
+
+- Запустите Redis:
+sudo service redis-server start
+redis-cli
+
+Приложение доступно по адресу: http://localhost:8000
 
 ## Какие функции есть
 - Регистрация и авторизация с использованием Laravel Breeze
 - Возможность добавлять/редактировать/удалять посты/комментарии
 - Счетчик количества символов при вводе текста (ограничение 1000 символов)
-- Лайки и просмотр лайкнувших (лайки реализованы через вебсокеты с помощью Pusher)
 - Ответы на посты других пользователей и просмотр всех ответов у конкретного поста
 - Отметка о количестве прошедшего времени у постов/комментариев с момента их публикации
 - Отметка о редактировании сообщения

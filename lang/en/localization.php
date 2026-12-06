@@ -24,6 +24,7 @@ return [
     'search_placeholder' => 'Search for a user',
     'search_button' => 'Search',
     'work_in_progress' => 'Work in progress',
+    'messenger_link' => 'Messenger is located in a neighboring repository',
     'edit' => 'Edit',
     'finish' => 'Finish',
     'delete' => 'Delete',

@@ -10,7 +10,7 @@
     <AuthenticatedLayout :localization="localization" :session="session">
         <div class="w-full h-[calc(100vh-64px)] px-4 -mt-8 flex justify-center items-center">
             <div class="px-10 py-6 text-darker dark:text-light bg-light-primary dark:bg-dark-primary dark:border dark:border-dark shadow dark:shadow-none rounded-lg">
-                {{ localization[session.language].work_in_progress }}
+                {{ localization[session.language].messenger_link }} - <a href="https://github.com/Radianser/Chat" class="text-blue-500 hover:underline" target="_blank">Chat</a>
             </div>
         </div>
     </AuthenticatedLayout>

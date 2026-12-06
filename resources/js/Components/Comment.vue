@@ -33,8 +33,6 @@
             }
         });
     }
-
-    // console.log(props.comment);
 </script>
 
 <template>

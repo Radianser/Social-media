@@ -189,7 +189,7 @@ class RedisController extends Controller
             if(!empty($comments)) {
                 foreach($comments as $comment) {
                     $this->set_comment($comment);
-                    $array[] = $this->get_details([$comment], 'comment');
+                    $array[] = $this->get_details([$comment], 'comment')[0];
                 }
             }
         }

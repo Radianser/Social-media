@@ -74,6 +74,9 @@ return [
     'links' => [
         public_path('storage') => storage_path('app/public'),
         public_path('chunks') => storage_path('app/chunks'),
+
+        public_path('avatars') => storage_path('app/avatars'),
+        public_path('covers') => storage_path('app/covers'),
     ],
 
 ];

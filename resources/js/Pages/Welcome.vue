@@ -35,11 +35,11 @@
 
                     <!-- picture -->
                     <img v-if="session.theme == 0"
-                        src="/storage/icons/welcome_light.webp"
+                        src="/images/welcome_light.webp"
                         class="h-full object-cover lg:block hidden row-start-1 row-end-4 col-start-1 col-end-1 scale-100 flex motion-safe:hover:scale-[1.01] transition-all duration-250 focus:outline focus:outline-2 focus:outline-red-500"
                     >
                     <img v-else
-                        src="/storage/icons/welcome_dark.webp"
+                        src="/images/welcome_dark.webp"
                         class="h-full object-cover lg:block hidden row-start-1 row-end-4 col-start-1 col-end-1 scale-100 flex motion-safe:hover:scale-[1.01] transition-all duration-250 focus:outline focus:outline-2 focus:outline-red-500"
                     >
 

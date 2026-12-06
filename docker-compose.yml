@@ -1,0 +1,93 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: social-app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+      - build_data:/var/www/html/public/build
+    depends_on:
+      - db
+      - redis
+    networks:
+      - social-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: social-nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - build_data:/var/www/html/public/build
+    depends_on:
+      - app
+    networks:
+      - social-network
+
+  db:
+    image: mysql:8.0
+    container_name: social-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: social_db
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: root
+      MYSQL_USER: laravel
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - social-network
+
+  redis:
+    image: redis:alpine
+    container_name: social-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - social-network
+
+  # Node.js для сборки фронтенда (Vite)
+  node:
+    image: node:18-alpine
+    container_name: social-node
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+      - build_data:/var/www/html/public/build
+    # command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    command: tail -f /dev/null # Просто висит и ждет команд
+    networks:
+      - social-network
+
+  # phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: social-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    ports:
+      - "8081:80" # Чтобы не конфликтовать с сайтом на 8080
+    depends_on:
+      - db
+    networks:
+      - social-network
+
+volumes:
+  db_data:
+  build_data:
+
+networks:
+  social-network:
+    driver: bridge

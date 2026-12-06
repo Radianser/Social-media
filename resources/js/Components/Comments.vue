@@ -71,8 +71,6 @@
 
         textarea.focus();
     }
-
-    // console.log(store.comment_section_height);
 </script>
 
 <style>

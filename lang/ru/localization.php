@@ -24,6 +24,7 @@ return [
     'search_placeholder' => 'Поиск пользователя',
     'search_button' => 'Искать',
     'work_in_progress' => 'В разработке',
+    'messenger_link' => 'Мессенджер находится в соседнем репозитории',
     'edit' => 'Изменить',
     'finish' => 'Завершить',
     'delete' => 'Удалить',

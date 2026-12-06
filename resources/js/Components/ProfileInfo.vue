@@ -55,8 +55,6 @@
             span.innerHTML = props.localization[props.session.language].choose_profile_cover;
         }
     }
-
-    // console.log(props.user);
 </script>
 
 <style>
@@ -82,7 +80,7 @@
                 >
                     <div class="text-lighter flex items-center">{{ localization[session.language].change_cover }}</div>
                 </div>
-                <img v-if="user.cover != null" class="w-full h-full object-cover select-none" :src="'/storage/covers/' + user.cover" alt="" loading="lazy">
+                <img v-if="user.cover != null" class="w-full h-full object-cover select-none" :src="'/covers/' + user.cover" alt="" loading="lazy">
             </div>
 
             <div class="profile-information bg-white dark:bg-dark-primary min-h-fit">
@@ -91,10 +89,10 @@
                     <img v-if="uri == '/home'"
                         @click="avatarChangeForm = !avatarChangeForm; toggleHTMLScroll('profileImageUpload', false);"
                         class="absolute h-48 w-48 -top-24 left-0 sm:left-16 right-0 mx-auto sm:mx-0 object-cover rounded-full border-solid border-white dark:border-dark-primary border-4 cursor-pointer bg-white dark:bg-dark-primary"
-                        :src="user.avatar != null ? '/storage/avatars/' + user.avatar : '/storage/icons/default.jpg'" alt="" loading="lazy">
+                        :src="user.avatar != null ? '/avatars/' + user.avatar : '/images/default.webp'" alt="" loading="lazy">
                     <img v-else
                         class="absolute h-48 w-48 -top-24 left-0 sm:left-16 right-0 mx-auto sm:mx-0 object-cover rounded-full border-solid border-white dark:border-dark-primary border-4 bg-white dark:bg-dark-primary"
-                        :src="user.avatar != null ? '/storage/avatars/' + user.avatar : '/storage/icons/default.webp'" alt="" loading="lazy">
+                        :src="user.avatar != null ? '/avatars/' + user.avatar : '/images/default.webp'" alt="" loading="lazy">
                 </div>
                 
                 <div class="grid p-4">
@@ -157,7 +155,7 @@
         </div>
         <Transition name="form">
             <form v-if="avatarChangeForm"
-                @submit.prevent="form.post(route('image.upload'), { onSuccess: () => { clearLabel('image'); toggleHTMLScroll('profileImageUpload'); form.reset(); form.clearErrors(); }, onError: (error) => { form.reset(); library.clearErrors(form);} })"
+                @submit.prevent="form.post(route('image.upload'), { onSuccess: () => { clearLabel('image'); toggleHTMLScroll('profileImageUpload'); form.reset(); form.clearErrors(); avatarChangeForm = !avatarChangeForm; }, onError: (error) => { form.reset(); library.clearErrors(form);} })"
                 class="fixed left-0 right-0 top-0 bottom-0 px-10 pt-10 pb-8 m-auto w-fit h-fit bg-light-primary dark:bg-dark-primary rounded-lg shadow dark:shadow-none dark:border dark:border-dark flex flex-col justify-evenly items-center z-50"
                 enctype="multipart/form-data">
                 <input
@@ -189,7 +187,7 @@
         </div>
         <Transition name="form">
             <form v-if="coverChangeForm"
-                @submit.prevent="form.post(route('image.upload'), { onSuccess: () => { clearLabel('cover'); toggleHTMLScroll('profileCoverUpload'); form.reset(); form.clearErrors(); }, onError: (error) => { form.reset(); library.clearErrors(form); } })"
+                @submit.prevent="form.post(route('image.upload'), { onSuccess: () => { clearLabel('cover'); toggleHTMLScroll('profileCoverUpload'); form.reset(); form.clearErrors(); coverChangeForm = !coverChangeForm; }, onError: (error) => { form.reset(); library.clearErrors(form); } })"
                 class="fixed left-0 right-0 top-0 bottom-0 px-10 pt-10 pb-8 m-auto w-fit h-fit bg-light-primary dark:bg-dark-primary rounded-lg shadow dark:shadow-none dark:border dark:border-dark flex flex-col justify-evenly items-center z-50"
                 enctype="multipart/form-data">
                 <input

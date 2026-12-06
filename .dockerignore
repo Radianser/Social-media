@@ -1,0 +1,9 @@
+node_modules
+vendor
+.git
+storage/logs
+public/build
+public/chunks
+public/storage
+public/avatars
+public/covers
