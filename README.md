@@ -8,60 +8,61 @@
 <p>Этот способ подходит для большинства пользователей. Он автоматически поднимает Nginx, PHP 8.2, MySQL, Redis и собирает фронтенд.</p>
 <p>Требования: Установленный Docker Desktop.</p>
 
-- Склонируйте репозиторий
-git clone https://github.com/Radianser/Social-media.git
-cd Social-media
+1. Скопируйте репозиторий
+- git clone https://github.com/Radianser/Social-media.git
+- cd Social-media
 
-- Создайте файл .env из примера:
-cp .env.example .env
+2. Создайте файл .env из примера:
+- cp .env.example .env
 
-- Запустите контейнеры:
-docker-compose up -d --build
+3. Запустите контейнеры:
+- docker-compose up -d --build
 
-- Установите зависимости и сгенерируйте ключ (внутри контейнера):
-docker-compose exec app composer install
-docker-compose exec app php artisan key:generate
-docker-compose exec app php artisan migrate
-docker-compose exec app php artisan storage:link
-docker-compose exec app php artisan optimize:clear
+4. Установите зависимости и сгенерируйте ключ (внутри контейнера):
+- docker-compose exec app composer install
+- docker-compose exec app php artisan key:generate
+- docker-compose exec app php artisan migrate
+- docker-compose exec app php artisan storage:link
+- docker-compose exec app php artisan optimize:clear
 
-- Соберите фронтенд:
-docker-compose exec node npm install
-docker-compose exec node npm run build
+5. Соберите фронтенд:
+- docker-compose exec node npm install
+- docker-compose exec node npm run build
 
 Приложение доступно по адресу: http://localhost:8080
 
 <p>Для пользователей Windows: Из-за особенностей работы Docker на Windows (чтение файлов из bind mount) проект может работать медленно. Рекомендуется использовать WSL2 или перейти к Варианту 2.</p>
 
-<h2>2: Нативная установка (Для Windows / XAMPP)</h2>
+<h2>2: Нативная установка для Windows (XAMPP)</h2>
 <p>Если вы работаете на Windows и хотите максимальную скорость без Docker, используйте эту инструкцию.</p>
-<p>Требования: PHP 8.1+ (или XAMPP с PHP 8.2), Composer, Node.js (LTS), MySQL.</p>
+<p>Требования: XAMPP с PHP 8.3, Composer, Node.js (LTS), MySQL.</p>
 
-- Установите PHP, Composer и Node.js (если еще не установлены).
+1. Установите PHP, Composer и Node.js (если еще не установлены). Раскомментируйте extension=gd в php.ini.
 
-- Склонируйте репозиторий и перейдите в папку:
-git clone https://github.com/Radianser/Social-media.git
-cd Social-media
+2. Скопируйте репозиторий и перейдите в папку:
+- git clone https://github.com/Radianser/Social-media.git
+- cd Social-media
 
-- Скопируйте .env.example в .env и настройте подключение к базе данных (обычно DB_HOST=127.0.0.1, DB_DATABASE=social_db, DB_USERNAME=root, DB_PASSWORD=).
+3. Скопируйте .env.example в .env и настройте подключение к базе данных (обычно DB_HOST=127.0.0.1, DB_DATABASE=social_db, DB_USERNAME=root, DB_PASSWORD=).
 
-- Установите зависимости:
-composer install
-npm install
+4. Установите зависимости:
+- composer install
+- npm install
 
-- Сгенерируйте ключ и примените миграции:
-php artisan key:generate
-php artisan migrate
-php artisan storage:link
-php artisan optimize:clear
+5. Сгенерируйте ключ и примените миграции:
+- php artisan key:generate
+- php artisan migrate
+- php artisan storage:link
+- php artisan optimize:clear
 
-- Запустите Vite и встроенный сервер Laravel:
-npm run dev
-php artisan serve
+6. Запустите Vite и встроенный сервер Laravel:
+- npm run build
+- php artisan serve
 
-- Запустите Redis:
-sudo service redis-server start
-redis-cli
+7. Запустите Redis:
+- npm install -g redis-cli
+- npx redis-local
+- rdcli ping (проверка) npx redis-cli ping
 
 Приложение доступно по адресу: http://localhost:8000
 
@@ -88,4 +89,4 @@ redis-cli
 - Загрузка файлов осуществляется с помощью библиотеки Resumable JS
 - Конвертация картинок в формат 'webp' производится с помощью библиотеки Intervention Image
 
-Позже добавлю еще и мессенджер.
+В проекте отсутствуют личные сообщения. Мессенджер можно посмотреть в соседнем репозитории - <a href="https://github.com/Radianser/Chat" target="_blank">Chat</a>
