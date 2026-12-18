@@ -88,11 +88,11 @@
                 <div class="h-24 sm:h-0 relative select-none">
                     <img v-if="uri == '/home'"
                         @click="avatarChangeForm = !avatarChangeForm; toggleHTMLScroll('profileImageUpload', false);"
-                        class="absolute h-48 w-48 -top-24 left-0 sm:left-16 right-0 mx-auto sm:mx-0 object-cover rounded-full border-solid border-white dark:border-dark-primary border-4 cursor-pointer bg-white dark:bg-dark-primary"
-                        :src="user.avatar != null ? '/avatars/' + user.avatar : '/images/default.webp'" alt="" loading="lazy">
+                        class="absolute h-48 w-48 object-contain p-6 -top-24 left-0 sm:left-16 right-0 mx-auto sm:mx-0 rounded-full border-solid border-white dark:border-dark-primary border-4 cursor-pointer bg-white dark:bg-dark-primary"
+                        :src="user.avatar != null ? '/avatars/' + user.avatar : '/static/default.svg'" alt="" loading="lazy">
                     <img v-else
-                        class="absolute h-48 w-48 -top-24 left-0 sm:left-16 right-0 mx-auto sm:mx-0 object-cover rounded-full border-solid border-white dark:border-dark-primary border-4 bg-white dark:bg-dark-primary"
-                        :src="user.avatar != null ? '/avatars/' + user.avatar : '/images/default.webp'" alt="" loading="lazy">
+                        class="absolute h-48 w-48 object-contain p-6 -top-24 left-0 sm:left-16 right-0 mx-auto sm:mx-0 rounded-full border-solid border-white dark:border-dark-primary border-4 bg-white dark:bg-dark-primary"
+                        :src="user.avatar != null ? '/avatars/' + user.avatar : '/static/default.svg'" alt="" loading="lazy">
                 </div>
                 
                 <div class="grid p-4">

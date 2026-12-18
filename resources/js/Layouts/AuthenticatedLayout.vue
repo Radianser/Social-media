@@ -279,8 +279,8 @@
                         :class="{
                             'hidden': pixelsToTop == 0 && anchor == 0,
                             'lg:block': pixelsToTop != 0 || anchor != 0,
-                            'bg-icon-up': pixelsToTop != 0,
-                            'bg-icon-down': pixelsToTop == 0,
+                            'bg-scroll-up': pixelsToTop != 0,
+                            'bg-scroll-down': pixelsToTop == 0,
                         }"
                         @click="scrollTo()"
                     ></div>

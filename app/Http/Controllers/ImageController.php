@@ -54,12 +54,14 @@ class ImageController extends Controller
         $this->authorize('delete', $image);
 
         $this->redis->delete_image($image->id);
-
         $this->delete_dependent_records($image->id);
-        preg_match('/\/storage\/(.+)/', $image->src, $match);
-        if($match[1]) {
-            Storage::delete($match[1]);
+
+        $path = ltrim($image->src, '/');
+
+        if (Storage::exists($path)) {
+            Storage::delete($path);
         }
+
         $image->delete();
 
         if($request->wantsJson()) {
@@ -79,9 +81,10 @@ class ImageController extends Controller
                 $this->delete_dependent_records($image->id);
                 $this->redis->delete_image($image->id);
 
-                preg_match('/\/storage\/(.+)/', $image->src, $match);
-                if($match[1]) {
-                    Storage::delete($match[1]);
+                $path = ltrim($image->src, '/');
+
+                if (Storage::exists($path)) {
+                    Storage::delete($path);
                 }
 
                 $image->delete();

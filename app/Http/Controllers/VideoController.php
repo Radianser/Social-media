@@ -7,6 +7,7 @@ use App\Models\Video;
 use App\Http\Controllers\RedisController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\LikeController;
+use Illuminate\Support\Facades\Storage;
 
 class VideoController extends Controller
 {
@@ -32,12 +33,14 @@ class VideoController extends Controller
         $this->authorize('delete', $video);
 
         (new RedisController)->delete_video($video->id);
-
         $this->delete_dependent_records($video->id);
-        preg_match('/\/storage\/(.+)/', $video->src, $match);
-        if($match) {
-            Storage::delete($match[1]);
+
+        $path = ltrim($video->src, '/');
+
+        if (Storage::exists($path)) {
+            Storage::delete($path);
         }
+
         $video->delete();
     }
 
@@ -54,9 +57,10 @@ class VideoController extends Controller
                 $this->delete_dependent_records($video->id);
                 $redis->delete_video($video->id);
 
-                preg_match('/\/storage\/(.+)/', $video->src, $match);
-                if($match[1]) {
-                    Storage::delete($match[1]);
+                $path = ltrim($video->src, '/');
+
+                if (Storage::exists($path)) {
+                    Storage::delete($path);
                 }
 
                 $video->delete();

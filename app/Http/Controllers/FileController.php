@@ -115,7 +115,7 @@ class FileController extends Controller
             }
         }
 
-        $src = "/storage/$filePath/$fileName";
+        $src = "/$filePath/$fileName";
         Storage::put("/$filePath/$fileName", $item);
 
         switch($type) {
@@ -176,10 +176,12 @@ class FileController extends Controller
 
         $this->redis->delete_file($file->id);
 
-        preg_match('/\/storage\/(.+)/', $file->src, $match);
-        if($match[1]) {
-            Storage::delete($match[1]);
+        $path = ltrim($file->src, '/');
+
+        if (Storage::exists($path)) {
+            Storage::delete($path);
         }
+
         $file->delete();
     }
 
@@ -194,9 +196,10 @@ class FileController extends Controller
             foreach($files as $file) {
                 $this->redis->delete_file($file->id);
 
-                preg_match('/\/storage\/(.+)/', $file->src, $match);
-                if($match[1]) {
-                    Storage::delete($match[1]);
+                $path = ltrim($file->src, '/');
+
+                if (Storage::exists($path)) {
+                    Storage::delete($path);
                 }
 
                 $file->delete();

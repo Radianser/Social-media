@@ -46,10 +46,6 @@
             window.location.href = route('login');
         }
     }
-
-    // onMounted(() => {
-    //     console.log('awef');
-    // });
 </script>
 
 <template>
@@ -132,7 +128,9 @@
                 </div>
             </div>
             <div class="grid grid-cols-2 mt-4 text-sm">
-                <div @click="toggleComments()" class="w-32 cursor-pointer hover:underline decoration-additional decoration-2 select-none">{{ localization[session.language].comments }} {{ babble.comments.length != 0 ? '(' + babble.comments.length + ')' : '' }}</div>
+                <div @click="toggleComments()" class="w-fit cursor-pointer hover:underline decoration-additional decoration-2 select-none">
+                    {{ localization[session.language].comments }} {{ babble.comments.length != 0 ? '(' + babble.comments.length + ')' : '' }}
+                </div>
                 <div class="flex justify-end">
                     <Likes
                         :object="babble"

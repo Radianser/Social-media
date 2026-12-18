@@ -16,23 +16,21 @@ export default {
         extend: {
             maxHeight: {
                 'pc': 'calc(100vh - 80px)',
-                'phone': '100vh',
+                'phone': '100svh',
             },
             height: {
                 'pc': 'calc(100vh - 80px)',
-                'phone': '100vh',
+                'phone': '100svh',
             },
             backgroundImage: {
-                'heart-gray': "url('/storage/icons/like-gray.svg')",
-                'heart-pink': "url('/storage/icons/like-pink.svg')",
-                'heart-red': "url('/storage/icons/like-red.svg')",
-                'answer-gray': "url('/storage/icons/answer-gray.svg')",
-                'answer-light-gray': "url('/storage/icons/answer-light-gray.svg')",
-                'magnifier': "url('/storage/icons/magnifier.svg')",
-                'icon-up': "url('/storage/icons/arrow_up.svg')",
-                'icon-down': "url('/storage/icons/arrow_down.svg')",
-
-                'me': "url('/storage/icons/welcome.png')",
+                'heart-gray': "url('/static/like-gray.svg')",
+                'heart-pink': "url('/static/like-pink.svg')",
+                'heart-red': "url('/static/like-red.svg')",
+                'reply_hover': "url('/static/reply_hover.svg')",
+                'reply': "url('/static/reply.svg')",
+                'magnifier': "url('/static/magnifier.svg')",
+                'scroll-up': "url('/static/scroll_up.svg')",
+                'scroll-down': "url('/static/scroll_down.svg')"
             },
             backgroundPosition: {
                 bottom: 'bottom',

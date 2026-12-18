@@ -4,6 +4,9 @@
 /public/hot
 /public/avatars
 /public/covers
+/public/images
+/public/videos
+/public/applications
 /public/chunks
 /public/storage
 /storage/*.key

@@ -53,6 +53,7 @@
 - php artisan key:generate
 - php artisan migrate
 - php artisan storage:link
+- php artisan config:clear
 - php artisan optimize:clear
 
 6. Запустите Vite и встроенный сервер Laravel:

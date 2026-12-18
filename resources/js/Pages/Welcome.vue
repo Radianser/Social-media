@@ -35,12 +35,12 @@
 
                     <!-- picture -->
                     <img v-show="session.theme == 0"
-                        src="/images/welcome_light.png"
-                        class="hidden lg:block max-h-[82vh] object-contain scale-100 motion-safe:hover:scale-[1.01] transition-all duration-250 focus:outline focus:outline-2 focus:outline-red-500"
+                        src="/static/welcome_light.png"
+                        class="hidden lg:block max-h-[600px] object-contain scale-100 motion-safe:hover:scale-[1.01] transition-all duration-250 focus:outline focus:outline-2 focus:outline-red-500"
                     >
                     <img v-show="session.theme != 0"
-                        src="/images/welcome_dark.png"
-                        class="hidden lg:block max-h-[82vh] object-contain scale-100 motion-safe:hover:scale-[1.01] transition-all duration-250 focus:outline focus:outline-2 focus:outline-red-500"
+                        src="/static/welcome_dark.png"
+                        class="hidden lg:block max-h-[600px] object-contain scale-100 motion-safe:hover:scale-[1.01] transition-all duration-250 focus:outline focus:outline-2 focus:outline-red-500"
                     >
 
                     <div class="md:min-w-[400px] grid grid-rows-[auto_1fr] gap-6 lg:gap-8 row-start-1 row-end-2 col-start-2 col-end-2 lg:mt-1">

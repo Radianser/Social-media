@@ -41,7 +41,7 @@
         </a>
         <div
             @click="toggleHTMLScroll()"
-            class="h-4 w-4 cursor-pointer bg-answer-light-gray hover:bg-answer-gray bg-no-repeat bg-center bg-contain">
+            class="h-4 w-4 cursor-pointer bg-reply hover:bg-reply_hover bg-no-repeat bg-center bg-contain">
         </div>
     </div>
 

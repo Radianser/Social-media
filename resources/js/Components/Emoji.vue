@@ -9,8 +9,6 @@
             props.form.message = event.target.innerHTML.trim();
         }
     }
-
-    // console.log(props.width);
 </script>
 
 <template>

@@ -93,7 +93,7 @@
 </style>
 
 <template>
-    <div v-if="showComments == true && $page.props.auth.user != null" class="comments-block box-border text-darker dark:text-light overflow-x-hidden" :class="{ 'py-4 pl-4 ': smallPaddings, 'py-4 pl-4 sm:py-6 sm:pl-6': !smallPaddings }">
+    <div v-if="showComments == true && $page.props.auth.user != null" class="comments-block box-border text-darker dark:text-light overflow-visible" :class="{ 'py-4 pl-4 ': smallPaddings, 'py-4 pl-4 sm:py-6 sm:pl-6': !smallPaddings }">
         <Dropdown :class="{ 'mb-4': smallPaddings, 'mb-6': !smallPaddings }" :align="'left'">
             <template #trigger>
                 <button class="flex items-center">

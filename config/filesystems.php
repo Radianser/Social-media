@@ -77,6 +77,10 @@ return [
 
         public_path('avatars') => storage_path('app/avatars'),
         public_path('covers') => storage_path('app/covers'),
+
+        public_path('images') => storage_path('app/images'),
+        public_path('videos') => storage_path('app/videos'),
+        public_path('applications') => storage_path('app/applications'),
     ],
 
 ];
