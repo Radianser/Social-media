@@ -2,7 +2,7 @@
     import Comment from '@/Components/Comment.vue';
     import CommentStoreForm from '@/Components/CommentStoreForm.vue';
     import Dropdown from '@/Components/Dropdown.vue';
-    import { ref, computed } from 'vue';
+    import { ref, computed, watch } from 'vue';
     import { usePage, useForm } from '@inertiajs/vue3';
     import { usePreviewStore } from '@/Stores/currentPreview.js';
 
@@ -25,15 +25,17 @@
     const sortingMethod = ref(null);
     const methodNumber = ref(usePage().props.auth.user ? usePage().props.auth.user.sorting : 0);
 
-    if(methodNumber.value === 0) {
-        sortingMethod.value = props.localization[props.session.language].oldest;
-    } else if(methodNumber.value === 1) {
-        sortingMethod.value = props.localization[props.session.language].newest;
-    } else if(methodNumber.value === 2) {
-        sortingMethod.value = props.localization[props.session.language].interesting;
-    } else {
-        sortingMethod.value = props.localization[props.session.language].oldest;
-    }
+    watch(() => props.session.language, (newValue) => {
+        if(methodNumber.value === 0) {
+            sortingMethod.value = props.localization[newValue].oldest;
+        } else if(methodNumber.value === 1) {
+            sortingMethod.value = props.localization[newValue].newest;
+        } else if(methodNumber.value === 2) {
+            sortingMethod.value = props.localization[newValue].interesting;
+        } else {
+            sortingMethod.value = props.localization[newValue].oldest;
+        }
+    }, { immediate: true });
 
     const sortedComments = computed(() => {
         if(props.object.comments) {

@@ -124,7 +124,7 @@
             >
                 <div class="relative">
                     <div v-if="store.type == 'image' && store.index - 1 >= 0" @click="switchBack()" class="hidden sm:flex absolute group justify-center items-center h-full w-28 left-0 top-0 hover:bg-my-hover-bg">
-                        <img src="/storage/icons/arrow_up.svg" class="-rotate-90 select-none opacity-0 group-hover:opacity-100" alt="">
+                        <img src="/static/scroll_up.svg" class="-rotate-90 select-none opacity-0 group-hover:opacity-100" alt="">
                     </div>
 
                     <img v-if="store.type == 'image'"
@@ -137,7 +137,7 @@
                     >
 
                     <div v-if="store.type == 'image' && store.index + 1 < store.items.length"@click="switchNext()" class="hidden sm:flex absolute group justify-center items-center h-full w-28 right-0 top-0 hover:bg-my-hover-bg">
-                        <img src="/storage/icons/arrow_up.svg" class="rotate-90 select-none opacity-0 group-hover:opacity-100" alt="">
+                        <img src="/static/scroll_up.svg" class="rotate-90 select-none opacity-0 group-hover:opacity-100" alt="">
                     </div>
 
                     <iframe v-if="store.type == 'video' && store.embedded == true" :src="store.src" frameborder="0"

@@ -57,7 +57,9 @@
                             :session="session"
                         />
                     </div>
-                    <div v-if="profiles.empty">{{ localization[session.language].no_users }}</div>
+                    <div v-if="!profiles.data.length" class="text-center text-lg text-dark dark:text-light mt-8">
+                        {{ localization[session.language].no_users }}
+                    </div>
                 </TransitionGroup>
             </div>
         </div>

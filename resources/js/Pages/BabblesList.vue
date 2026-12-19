@@ -83,8 +83,8 @@
                             </div>
                         </TransitionGroup>
                     </div>
-                    <div v-else class="p-10 bg-white shadow rounded-lg">
-                        <span class="text-gray-800">{{ localization[session.language].no_posts }}</span>
+                    <div v-else class="text-center text-lg text-dark dark:text-light mt-8">
+                        {{ localization[session.language].no_posts }}
                     </div>
                 </Transition>
             </div>

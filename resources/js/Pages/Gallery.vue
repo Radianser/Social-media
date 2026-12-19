@@ -94,7 +94,7 @@
                     </PrimaryButton>
                 </div>
                 
-                <div v-if="images.data.length > 0" class="grid grid-cols-3 sm:grid-cols-5 gap-2 lg:gap-4 rounded-lg">
+                <div v-if="form.images.length > 0" class="grid grid-cols-3 sm:grid-cols-5 gap-2 lg:gap-4 rounded-lg">
                     <picture v-for="(image, index) in form.images" :key="image" class="relative w-full">
                         <div v-if="image.stub" class="w-full flex flex-col justify-center items-center aspect-square rounded-lg cursor-pointer object-cover bg-light dark:bg-dark shadow dark:shadow-none dark:border dark:border-dark">
                             <span class="loader"></span>
