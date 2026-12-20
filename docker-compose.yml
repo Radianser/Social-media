@@ -6,9 +6,12 @@ services:
     container_name: social-app
     restart: unless-stopped
     working_dir: /var/www/html
+    environment:
+      LOG_CHANNEL: stderr
     volumes:
       - .:/var/www/html
       - build_data:/var/www/html/public/build
+      - ./docker/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
     depends_on:
       - db
       - redis

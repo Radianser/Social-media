@@ -62,7 +62,7 @@ class FileController extends Controller
         
         if ($save->isFinished()) {
             $response = $this->save_file($request, $attachmentable_id, $attachmentable_type, $save->getFile());
-            $tempPath = storage_path("app\\chunks\\");
+            $tempPath = rtrim(storage_path('app/chunks'), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
             $tempItems = array_diff(scandir($tempPath), ['.', '..']);
 
             foreach($tempItems as $item) {

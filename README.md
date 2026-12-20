@@ -81,6 +81,7 @@ The application is available at: http://localhost:8000
 - Detection of links in text and automatic insertion of a block with a formatted link at the end of the post
 - Copying and pasting files into the input by any means (copying/dragging a file/text/link), with links to photos and videos being inserted as photos and videos
 - Parsing of links to resources such as VK, YouTube, and Twitch
+- Processing transitions via external links
 - Infinite scrolling of posts in the feed
 - Ability to upload avatars and profile covers
 - Function for determining whether a user is online or showing the time of their last activity

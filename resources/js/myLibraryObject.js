@@ -6,8 +6,11 @@ const library = {
     
             if(matches) {
                 for(let match of matches) {
-                    let str = match[0].replace(/\//g, '%;').replace(/\?/g, '``');
-                    text = text.replace(match[0], `<a href="/away/${str}" target="__blank" style="overflow-wrap:anywhere; display: inline-block;" class="hover:underline decoration-indigo-400 decoration-2 text-indigo-400">${match[1]}${match[2]}</a>`);
+                    let encodedUrl = btoa(encodeURIComponent(match[0]))
+                        .replace(/\+/g, '-')
+                        .replace(/\//g, '_')
+                        .replace(/=+$/, '');
+                    text = text.replace(match[0], `<a href="/away/b64-${encodedUrl}" target="__blank" style="overflow-wrap:anywhere; display: inline-block;" class="hover:underline decoration-indigo-400 decoration-2 text-indigo-400">${match[1]}${match[2]}</a>`);
                 }
             }
         }

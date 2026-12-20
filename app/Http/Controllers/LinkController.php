@@ -11,10 +11,19 @@ class LinkController extends Controller
 {
     public function away($url): RedirectResponse
     {
-        $str = preg_replace('#%;#', '/', $url);
-        $str = preg_replace('#``#', '?', $str);
+        if (str_starts_with($url, 'b64-')) {
+            $encodedUrl = strtr(substr($url, 4), '-_', '+/');
+            $encodedUrl .= str_repeat('=', (4 - strlen($encodedUrl) % 4) % 4);
+            $decodedUrl = base64_decode($encodedUrl, true);
 
-        return redirect()->away($str);
+            abort_if($decodedUrl === false, 400);
+
+            $url = rawurldecode($decodedUrl);
+        } else {
+            $url = str_replace(['%;', '``'], ['/', '?'], $url);
+        }
+
+        return redirect()->away($url);
     }
     
     public function store($request, $post_id, $post_type, $domain, $uri): void
