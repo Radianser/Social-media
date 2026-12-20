@@ -1,3 +1,9 @@
 *
 !public/
+!/chunks/
+!/avatars/
+!/covers/
+!/images/
+!/videos/
+!/applications/
 !.gitignore

@@ -1,93 +1,94 @@
-## Социальная сеть
+## TECHNICAL SKILLS
 
-Технологии: Laravel, Vue, Tailwind CSS, MySQL
-Ссылка на сайт: https://fewphrases.ru/
+<b>Frontend:</b> Vue, Tailwind CSS.<br/>
+<b>Backend:</b> Laravel.<br/>
+<b>Databases & Caching:</b> MySQL, Redis.<br/>
+<b>Libraries:</b> Laravel Breeze, Resumable JS, Intervention Image.<br/>
 
-## Варианты запуска
-<h2>1: Docker (Рекомендуется для Mac/Linux)</h2>
-<p>Этот способ подходит для большинства пользователей. Он автоматически поднимает Nginx, PHP 8.2, MySQL, Redis и собирает фронтенд.</p>
-<p>Требования: Установленный Docker Desktop.</p>
+## LAUNCH OPTIONS
+<h2>1: Docker (Recommended for Mac/Linux)</h2>
+<p>This method is suitable for most users. It automatically starts Nginx, PHP 8.3, MySQL, Redis, and builds the frontend.</p>
+<p>Requirements: Docker Desktop installed.</p>
 
-1. Скопируйте репозиторий
+1. Clone the repository:
 - git clone https://github.com/Radianser/Social-media.git
 - cd Social-media
 
-2. Создайте файл .env из примера:
+2. Create a .env file from the example:
 - cp .env.example .env
 
-3. Запустите контейнеры:
+3. Start the containers:
 - docker-compose up -d --build
 
-4. Установите зависимости и сгенерируйте ключ (внутри контейнера):
+4. Install dependencies and generate the key (inside the container):
 - docker-compose exec app composer install
 - docker-compose exec app php artisan key:generate
 - docker-compose exec app php artisan migrate
 - docker-compose exec app php artisan storage:link
 - docker-compose exec app php artisan optimize:clear
 
-5. Соберите фронтенд:
+5. Build the frontend:
 - docker-compose exec node npm install
 - docker-compose exec node npm run build
 
-Приложение доступно по адресу: http://localhost:8080
+The application is available at: http://localhost:8080
 
-<p>Для пользователей Windows: Из-за особенностей работы Docker на Windows (чтение файлов из bind mount) проект может работать медленно. Рекомендуется использовать WSL2 или перейти к Варианту 2.</p>
+<p>For Windows users: Due to how Docker works on Windows (reading files from a bind mount), the project may run slowly. It is recommended to use WSL2 or switch to Option 2.</p>
 
-<h2>2: Нативная установка для Windows (XAMPP)</h2>
-<p>Если вы работаете на Windows и хотите максимальную скорость без Docker, используйте эту инструкцию.</p>
-<p>Требования: XAMPP с PHP 8.3, Composer, Node.js (LTS), MySQL.</p>
+<h2>2: Native installation for Windows (XAMPP)</h2>
+<p>If you are working on Windows and want maximum speed without Docker, use this guide.</p>
+<p>Requirements: XAMPP with PHP 8.3, Composer, Node.js (LTS), MySQL.</p>
 
-1. Установите PHP, Composer и Node.js (если еще не установлены). Раскомментируйте extension=gd в php.ini.
+1. Install PHP, Composer, and Node.js (if not already installed). Uncomment extension=gd in php.ini.
 
-2. Скопируйте репозиторий и перейдите в папку:
+2. Clone the repository and go to the folder:
 - git clone https://github.com/Radianser/Social-media.git
 - cd Social-media
 
-3. Скопируйте .env.example в .env и настройте подключение к базе данных (обычно DB_HOST=127.0.0.1, DB_DATABASE=social_db, DB_USERNAME=root, DB_PASSWORD=).
+3. Copy .env.example to .env and configure the database connection (usually DB_HOST=127.0.0.1, DB_DATABASE=social_db, DB_USERNAME=root, DB_PASSWORD=).
 
-4. Установите зависимости:
+4. Install dependencies:
 - composer install
 - npm install
 
-5. Сгенерируйте ключ и примените миграции:
+5. Generate the key and apply migrations:
 - php artisan key:generate
 - php artisan migrate
 - php artisan storage:link
 - php artisan config:clear
 - php artisan optimize:clear
 
-6. Запустите Vite и встроенный сервер Laravel:
+6. Start Vite and the Laravel built-in server:
 - npm run build
 - php artisan serve
 
-7. Запустите Redis:
-- npm install -g redis-cli
+7. Start Redis:
 - npx redis-local
-- rdcli ping (проверка) npx redis-cli ping
+- npx redis-cli ping (проверка)
 
-Приложение доступно по адресу: http://localhost:8000
+The application is available at: http://localhost:8000
 
-## Какие функции есть
-- Регистрация и авторизация с использованием Laravel Breeze
-- Возможность добавлять/редактировать/удалять посты/комментарии
-- Счетчик количества символов при вводе текста (ограничение 1000 символов)
-- Ответы на посты других пользователей и просмотр всех ответов у конкретного поста
-- Отметка о количестве прошедшего времени у постов/комментариев с момента их публикации
-- Отметка о редактировании сообщения
-- Возможность ответить на конкретный комментарий
-- У картинок и видео можно открыть окно просмотра с комментариями пользователей. Реализовано с помощью Pinia (бывший Vuex)
-- Функция пролистывания картинок в окне просмотра (стрелки влево/вправо)
-- Определение ссылок в тексте и автоматическая ставка блока с оформленной ссылкой в конце поста
-- Копирование и вставка файлов в инпут любыми способами (копирование/перетаскивание файла/текста/ссылки), причем ссылки на фото и видео вставяться как фото и видео
-- Парсинг ссылок на такие ресурсы как VK, YouTube, Twitch
-- Бесконечная прокрутка постов в ленте (подгрузка постов)
-- Возможность загружать аватары и обложки профиля
-- Функция определения пользователя в сети, либо времени его последней активности
-- Поиск по пользователям
-- Галерея и возможность ее просматривать у других пользователей (если у них есть фото)
-- Смена языка (ru/en) и темы (светлая/темная)
-- Использование Redis для кэширования данных
-- Загрузка файлов осуществляется с помощью библиотеки Resumable JS
-- Конвертация картинок в формат 'webp' производится с помощью библиотеки Intervention Image
+## FEATURES
+- Registration and authorization using Laravel Breeze
+- Ability to add/edit/delete posts/comments
+- Character counter when entering text (limit of 1000 characters)
+- Replies to other users' posts and viewing all replies under a specific post
+- Timestamp showing the elapsed time since posts/comments were published
+- Edited message indicator
+- Ability to reply to a specific comment
+- For images and videos, a viewing window with user comments can be opened. Implemented using Pinia
+- Ability to scroll through images in the viewing window
+- Detection of links in text and automatic insertion of a block with a formatted link at the end of the post
+- Copying and pasting files into the input by any means (copying/dragging a file/text/link), with links to photos and videos being inserted as photos and videos
+- Parsing of links to resources such as VK, YouTube, and Twitch
+- Infinite scrolling of posts in the feed
+- Ability to upload avatars and profile covers
+- Function for determining whether a user is online or showing the time of their last activity
+- User search
+- Gallery and the ability to view other users' galleries (if they have photos)
+- Language switching (ru/en) and theme switching (light/dark)
+- Use of Redis for data caching
+- File uploads are handled using the Resumable JS library
+- Conversion of images to the 'webp' format is performed using the Intervention Image library
 
-В проекте отсутствуют личные сообщения. Мессенджер можно посмотреть в соседнем репозитории - <a href="https://github.com/Radianser/Chat" target="_blank">Chat</a>
+The project does not include private messages. The messenger can be found in the neighboring repository - <a href="https://github.com/Radianser/Chat" target="_blank">Chat</a>
