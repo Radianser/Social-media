@@ -64,7 +64,7 @@ The application is available at: http://localhost:8080
 
 7. Start Redis:
 - npx redis-local
-- npx redis-cli ping (проверка)
+- npx redis-cli ping (check)
 
 The application is available at: http://localhost:8000
 
